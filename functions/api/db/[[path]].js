@@ -17,7 +17,7 @@ let gw = null, gwKey = "";
 export const onRequest = async context => {
   const allowUids = (context.env.SWIPE_ALLOW_UID ?? NAOKI_UID).split(",").map(s => s.trim()).filter(Boolean);
   const access = await canUseSwipe({ request: context.request, env: context.env, allowUids });
-  if (access === "denied") return Response.json({ message: "この利用者にはスワイプくんを使う許可がありません。" }, { status: 403 });
+  if (access === "denied") return Response.json({ message: "この利用者にはお手本くんを使う許可がありません。" }, { status: 403 });
   const gatewayUids = access === "allowed" ? [] : allowUids;
   const key = gatewayUids.join(",");
   if (!gw || gwKey !== key) { gw = makeGateway(gatewayUids); gwKey = key; }
