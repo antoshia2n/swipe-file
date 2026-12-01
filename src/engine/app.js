@@ -12,6 +12,7 @@ import { mountAppShell } from "shia2n-core/lite.js";
 import { makeTours } from "./tours.js";
 import { qh, onGuide } from "./guide.js";
 import { ask } from "./ask.js";
+import { createResults, isOwner } from "./results.js";
 
 /* ── 決まった値 ───────────────────────────────────────── */
 const GRADE = { 5: "S", 4: "A", 3: "B", 2: "C", 1: "D" };
@@ -94,7 +95,7 @@ export function startApp(root) {
   const UI_KEY = CURWS ? `swipe.ui.v1.${CURWS}` : "swipe.ui.v1";
   const remembered = store.get(UI_KEY, {});
   const S = {
-    loading: true, err: "", scr: ["app", "pack", "share"].includes(remembered.scr) ? remembered.scr : "app",
+    loading: true, err: "", scr: ["app", "pack", "share", "results"].includes(remembered.scr) ? remembered.scr : "app",
     loc: remembered.loc || "all", table: remembered.table || null, view: remembered.view || "v1",
     q: "", f: {}, sel: new Set(), open: null, navOn: innerWidth > 860,
     colPop: false, fPop: false, cellPop: null, fold: new Set(), lb: null, dragCol: null, modal: null, add: null, delArm: false, bodyEdit: false, saving: 0,
@@ -105,7 +106,7 @@ export function startApp(root) {
     <div class="top gut">
       <div class="brand">${BRAND_ICON}<span class="brand-t">お手本くん<span>.</span></span></div>
       <div class="wsm" id="wsm" hidden></div>
-      <nav class="hm" aria-label="機能"><button data-scr="app">スワイプ</button><button data-scr="pack">素材パック</button><button data-scr="share">共有ページ</button></nav>
+      <nav class="hm" aria-label="機能"><button data-scr="app">スワイプ</button><button data-scr="pack">素材パック</button><button data-scr="share">共有ページ</button><button data-scr="results" id="scrResults" hidden>実績</button></nav>
       <div class="top-r"><span class="lsub" id="saveState"></span><button class="ink" id="addBtn" aria-label="追加">＋<span class="add-t"> 追加</span></button><span class="add-q"></span><span class="shell-slot"></span></div>
     </div>
     <div class="screen" id="screen"></div>
@@ -746,11 +747,21 @@ export function startApp(root) {
     openSwipe: id => { S.scr = "app"; S.open = id; S.delArm = false; S.lb = null; render(); },
   });
 
+  /* ── 実績（2026-12-01 便②・マーケくんの実績の棚を見るだけ・Naoki 本人のときだけ） ── */
+  const results = createResults({ esc, toast, render: () => render() });
+
   /* ── 描く ───────────────────────────────────────────── */
   function render() {
     { const q = root.querySelector(".add-q"); if (q) q.innerHTML = S.scr === "app" ? qh("add", "margin:0 2px 0 -2px") : ""; }
     root.querySelectorAll("[data-scr]").forEach(b => b.classList.toggle("on", b.dataset.scr === S.scr));
     const addBtn = $("#addBtn"); if (addBtn) addBtn.hidden = S.scr !== "app";
+    { const own = isOwner() && !CURWS, rb = $("#scrResults"); if (rb) rb.hidden = !own; if (S.scr === "results" && !own) S.scr = "app"; }
+    if (S.scr === "results") {
+      const kq = document.activeElement?.id === "rsQ";
+      screen.querySelector("#ytf")?.remove(); ytHold.replaceChildren();
+      screen.innerHTML = results.mainHTML(); if (kq) keepFocus("rsQ", () => {});
+      remember(); return;
+    }
     if (S.scr !== "app") {
       const keepC = ["#main", ".tw", ".dt-body", ".m-list"].map(sel => { const el = screen.querySelector(sel); return el ? [sel, el.scrollTop] : null; }).filter(Boolean);
       screen.querySelector("#ytf")?.remove(); ytHold.replaceChildren();
@@ -861,6 +872,7 @@ export function startApp(root) {
     if (q("#toastUndo")) { const u = undoOnce; undoOnce = null; if (u) u(); else undoRemove(); $("#toast").hidden = true; return; }
     if (!screen.contains(t)) return;
     if (b = q("[data-seek]")) { const sec = +b.dataset.seek; ytCmd("seekTo", [sec, true]); ytCmd("playVideo"); ytT = sec; markNow(false); return; }
+    if (S.scr === "results") { results.onClick(t); return; }
     if (S.scr !== "app") { if (q("#navBtn")) { S.navOn = !S.navOn; render(); return; } coll.onClick(S.scr, t); return; }
     let closed = false; if (!q(".colbtn") && S.colPop) { S.colPop = false; closed = true; }
     if (!q(".fwrap") && S.fPop) { S.fPop = false; closed = true; }
@@ -962,6 +974,7 @@ export function startApp(root) {
   });
   screen.addEventListener("change", async e => {
     const t = e.target;
+    if (S.scr === "results") { results.onChange(t); return; }
     if (S.scr !== "app") { coll.onChange(S.scr, t); return; }
     if (t.dataset.lren !== undefined) { renameTag(t.dataset.lren, t.value); render(); return; }
     if (t.dataset.lgren) { const g = LG().find(x => x.id === t.dataset.lgren); const v = t.value.trim(); if (g && v) { g.name = v; saveCfg(); } render(); return; }
@@ -1009,6 +1022,7 @@ export function startApp(root) {
   });
   screen.addEventListener("input", e => {
     const t = e.target;
+    if (S.scr === "results") { if (e.isComposing) return; if (results.onInput(t) === "keep:rsQ") keepFocus("rsQ", render); return; }
     if (S.scr !== "app") { if (e.isComposing && t.id === "cmq") return; const r = coll.onInput(S.scr, t); if (r === "keep:cmq") keepFocus("cmq", render); return; }
     if (t.id === "q") { if (e.isComposing) return; S.q = t.value; keepFocus("q", render); return; }
     const it = cur();
@@ -1026,6 +1040,7 @@ export function startApp(root) {
     }
   });
   screen.addEventListener("compositionend", e => {
+    if (e.target.id === "rsQ" && S.scr === "results") { results.onInput(e.target); keepFocus("rsQ", render); return; }
     if (e.target.id === "q") { S.q = e.target.value; keepFocus("q", render); }
     if (e.target.id === "cmq" && S.scr !== "app") { coll.onInput(S.scr, e.target); keepFocus("cmq", render); }
   });
