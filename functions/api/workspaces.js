@@ -14,7 +14,7 @@ const json = (body, status = 200) => Response.json(body, { status, headers: { "c
 export async function onRequestGet({ request, env }) {
   const allowUids = (env.SWIPE_ALLOW_UID ?? NAOKI_UID).split(",").map(s => s.trim()).filter(Boolean);
   const access = await canUseSwipe({ request, env, allowUids });
-  if (access !== "allowed") return json({ ok: false, message: "この利用者にはスワイプくんを使う許可がありません。" }, access === "no_token" ? 401 : 403);
+  if (access !== "allowed") return json({ ok: false, message: "この利用者にはお手本くんを使う許可がありません。" }, access === "no_token" ? 401 : 403);
   try {
     const token = (request.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
     const uid = await verifyIdToken(token, env.FIREBASE_PROJECT_ID || env.VITE_FIREBASE_PROJECT_ID);

@@ -1,15 +1,15 @@
 {
   "manifest_version": 3,
-  "name": "スワイプくんパネル",
-  "description": "見ているページ（X のポスト・スレッド・YouTube の動画・販売ページなど）を、サイドパネルからスワイプくんに保存する",
-  "version": "1.1.0",
+  "name": "お手本くんパネル",
+  "description": "見ているページ（X のポスト・スレッド・YouTube の動画・販売ページなど）を、サイドパネルからお手本くんに保存する",
+  "version": "1.1.1",
   "minimum_chrome_version": "116",
   "permissions": ["sidePanel", "scripting", "tabs", "activeTab"],
   "host_permissions": ["<all_urls>"],
   "background": { "service_worker": "background.js" },
   "side_panel": { "default_path": "panel.html" },
   "action": {
-    "default_title": "スワイプくんを開く",
+    "default_title": "お手本くんを開く",
     "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
   },
   "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }

@@ -140,7 +140,7 @@ export function startPanel(root) {
       <div><div class="dt-h">メモ<span>空でもよい・分析の「言語化」に入る</span></div><textarea class="pn-in pn-memo" id="pnMemo" placeholder="- なぜ目に止まったか&#10;  - 気づいたこと">${esc(S.memo)}</textarea><div class="pn-hint">Enter で次の行も箇条書き・Tab で一段下げる</div></div>`;
   }
   function pageBox() {
-    if (!S.ext) return `<div class="box"><div class="box-h">見ているページを保存</div><div class="warnline">この画面は、拡張機能「スワイプくんパネル」のサイドパネルの中で開くと、見ているページ（X のポストやスレッド、販売ページなど）をそのまま取り込めます。いまは下から画像や PDF を入れられます。</div></div>`;
+    if (!S.ext) return `<div class="box"><div class="box-h">見ているページを保存</div><div class="warnline">この画面は、拡張機能「お手本くんパネル」のサイドパネルの中で開くと、見ているページ（X のポストやスレッド、販売ページなど）をそのまま取り込めます。いまは下から画像や PDF を入れられます。</div></div>`;
     if (S.loading && !S.page) return `<div class="box"><div class="box-h">見ているページを読んでいます…</div></div>`;
     if (!S.page) return `<div class="box"><div class="box-h">見ているページを保存</div><div class="warnline">${esc(S.err || "このページは読めません")}</div><button class="ghost" id="pnRetry">もう一度読む</button></div>`;
     const P = S.page, X = P.x;

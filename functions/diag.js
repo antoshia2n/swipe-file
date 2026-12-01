@@ -198,7 +198,7 @@ function renderHtml(result) {
 <html lang="ja"><head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>スワイプくん 診断</title>
+<title>お手本くん 診断</title>
 <style>
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Noto Sans JP','Hiragino Sans',sans-serif;background:#F0EEE7;color:#1C1B18;font-size:13px;padding:16px}
@@ -216,7 +216,7 @@ function renderHtml(result) {
   .dt{color:#7A7769;font-size:11px}
   @media(max-width:520px){td{display:block;border-bottom:none;padding:3px 12px}tr{display:block;border-bottom:1px solid #E5E2D9;padding:8px 0}}
 </style></head><body><div class="wrap">
-<h1>スワイプくん 診断</h1>
+<h1>お手本くん 診断</h1>
 <div class="sub">${escapeHtml(result.checked_at)}</div>
 <div class="head">
   <div class="headline">${headline}</div>

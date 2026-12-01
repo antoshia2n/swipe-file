@@ -103,7 +103,7 @@ export function startApp(root) {
 
   root.innerHTML = `<div id="app">
     <div class="top gut">
-      <div class="brand">${BRAND_ICON}<span class="brand-t">スワイプくん<span>.</span></span></div>
+      <div class="brand">${BRAND_ICON}<span class="brand-t">お手本くん<span>.</span></span></div>
       <div class="wsm" id="wsm" hidden></div>
       <nav class="hm" aria-label="機能"><button data-scr="app">スワイプ</button><button data-scr="pack">素材パック</button><button data-scr="share">共有ページ</button></nav>
       <div class="top-r"><span class="lsub" id="saveState"></span><button class="ink" id="addBtn" aria-label="追加">＋<span class="add-t"> 追加</span></button><span class="add-q"></span><span class="shell-slot"></span></div>
@@ -122,7 +122,7 @@ export function startApp(root) {
       render();
     };
     const shell = mountAppShell({
-      appId: "swipe-file", appName: "スワイプくん", guide: true,
+      appId: "swipe-file", appName: "お手本くん", guide: true,
       manual: {
         intro: "X のポスト・note・販売ページや教材など、参考になる見本を保存して、なぜ良いかを言語化しておくアプリ。分析は 言語化 → 仮説 → 用途抽出 の 3 段で書きます。",
         sections: [
@@ -336,7 +336,7 @@ export function startApp(root) {
     const box = ([g, ls], i) => `<section class="lg"><div class="lg-h">${g
       ? `<input class="lg-name" data-lgren="${g.id}" value="${esc(g.name)}" aria-label="分類の名前"><button class="ghost lg-mv" data-lgmv="${g.id}:-1" aria-label="前へ" ${i ? "" : "disabled"}>${IC.up}</button><button class="ghost lg-mv" data-lgmv="${g.id}:1" aria-label="後ろへ" ${i < LG().length - 1 ? "" : "disabled"}>${IC.down}</button><button class="ghost" data-lgdel="${g.id}" title="中のラベルは「分類なし」へ移る">分類をやめる</button>`
       : `<span class="lg-name0">分類なし</span>`}<span class="nv-n">${ls.length}</span></div>${ls.map(row).join("") || '<div class="lg-empty">ここにはまだ無い。各ラベルの右の欄で分類を選ぶと移る</div>'}</section>`;
-    return `<div class="wrap gut">` + headHTML(["スワイプくん"], "ラベルを整える", "AI に指示するときの言葉。分類ごとに並べ、要らないものは消す。分類は、素材を開いたときの選び方・「ラベルごと」の並び・絞り込みにそのまま効く。名前は欄を直して Enter で変わる（同じ名前があればそちらへまとまる）。")
+    return `<div class="wrap gut">` + headHTML(["お手本くん"], "ラベルを整える", "AI に指示するときの言葉。分類ごとに並べ、要らないものは消す。分類は、素材を開いたときの選び方・「ラベルごと」の並び・絞り込みにそのまま効く。名前は欄を直して Enter で変わる（同じ名前があればそちらへまとまる）。")
       + `<div class="lgbar"><input id="lgNewLabel" placeholder="新しいラベル"><button class="ghost" id="lgAddLabel">＋ ラベル</button><span class="lg-sp"></span><input id="lgNewGroup" placeholder="新しい分類（例：型・素材・中身）"><button class="ghost" id="lgAddGroup">＋ 分類</button></div>
       <div class="lgs">${tagGroups().map(box).join("")}</div></div>`;
   }
@@ -434,7 +434,7 @@ export function startApp(root) {
   }
   function subfoldersHTML(fid) {
     const f = folderOf(fid), subs = CFG.folders.filter(x => x.parent === fid);
-    return `<div class="wrap gut">${headHTML(["スワイプくん"], f.name, subs.length ? "この中のフォルダ。開くと、中の表がタブで横に並ぶ。" : "まだ表がありません。")}
+    return `<div class="wrap gut">${headHTML(["お手本くん"], f.name, subs.length ? "この中のフォルダ。開くと、中の表がタブで横に並ぶ。" : "まだ表がありません。")}
       <div class="fcards">${subs.map(s => { const ts = tablesIn(s.id); return `<button class="fcard" data-loc="f:${s.id}"><div class="fc-t">${IC.folder}${esc(s.name)}</div>
         <div class="chips">${ts.map(t => `<span class="chip">${esc(t.name)}</span>`).join("")}</div>
         <div class="fc-s">表 ${ts.length} 枚・${ITEMS.filter(it => ts.some(t => t.id === it.table)).length} 件</div></button>`; }).join("")}
@@ -694,7 +694,7 @@ export function startApp(root) {
        <div class="pg"><span class="pl">場所</span><select class="lsel mini" id="moveTo" aria-label="置き場">${tableOpts}</select></div>
      </div>
      ${meta ? `<div class="dt-meta">${meta}</div>` : ""}
-     ${yid && !tr ? `<div class="dt-meta">文字起こし待ち：<a href="${esc(it.url)}" target="_blank" rel="noopener">YouTube で開く ↗</a>　スワイプくんパネルの「文字起こしをこの保存に入れる」で入ります</div>` : ""}
+     ${yid && !tr ? `<div class="dt-meta">文字起こし待ち：<a href="${esc(it.url)}" target="_blank" rel="noopener">YouTube で開く ↗</a>　お手本くんパネルの「文字起こしをこの保存に入れる」で入ります</div>` : ""}
      <div class="dt-body dt-cols">
       <section class="dt-src">
         ${yid ? `<div class="ytv"><div class="ytslot" id="ytslot" data-v="${esc(yid)}"></div></div>` : it.shot ? shotView(it) : ""}${isPdf(it) ? `<div class="pdfv"><iframe src="${esc(it.file.url)}#view=FitH" title="PDF" loading="lazy"></iframe><button class="ghost" data-lbopen="pdf">大きく開く・印を付ける</button></div>` : ""}${it.file ? `<a class="filelink" href="${esc(it.file.url)}" target="_blank" rel="noopener">${IC.file}${esc(it.file.name || "ファイルを開く")}${it.file.pages ? `（${esc(it.file.pages)} ページ）` : ""}</a>` : ""}
