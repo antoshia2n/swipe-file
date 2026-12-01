@@ -781,3 +781,23 @@ tr:hover .grade.g0,.grade.g0:focus{color:var(--faint);border-color:var(--line);b
 .pn-app .wsbtn{max-width:170px}
 .pn-app .wslist{position:absolute;left:0;right:auto;top:calc(100% + 6px);max-width:calc(100vw - 24px)}
 .cv:has(.cv-src) .tcv-k{display:none}
+
+/* ── 実績（2026-12-01 便②・マーケくんの実績の棚を見るだけ） ── */
+.rs-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 12px}
+.rs-q{flex:1 1 220px;min-width:180px;height:32px;border:1px solid var(--line);border-radius:99px;padding:0 14px;background:var(--panel);color:inherit;font:inherit;font-size:13px}
+.rs-marke{margin-left:auto;font-size:12px;text-decoration:none}
+.rs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.rs-card{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.rs-img{display:block;aspect-ratio:4/3;background:var(--line);overflow:hidden}
+.rs-img img{width:100%;height:100%;object-fit:cover;display:block}
+.rs-none{display:grid;place-items:center;font-size:12px;color:var(--muted)}
+.rs-b{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.rs-t{font-weight:700;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.rs-m{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.rs-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;align-items:center}
+.rs-tags span,.rs-link{font-size:11px;font-weight:600;border-radius:99px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);text-decoration:none}
+.rs-pub.p-name,.rs-pub.p-anon{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-bg)}
+.rs-pub.p-unknown{border-style:dashed}
+.rs-ok{color:var(--accent-ink)}
+.rs-warn{font-size:13px;margin:0 0 12px;padding:8px 12px;border-radius:8px;background:var(--accent-bg);color:var(--accent-ink)}
+.rs-err{font-size:13px;color:var(--muted)}
